@@ -1,0 +1,5 @@
+Adafruit CircuitPython 11.0.1 on 2026-12-21; Adafruit QT Py RP2040 with rp2040
+Board ID:adafruit_qtpy_rp2040
+architecture:armv6m
+UID:DF661417276E2B28
+boot.py output:
