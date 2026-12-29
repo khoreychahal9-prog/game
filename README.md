@@ -27,7 +27,11 @@ I broke the human-to-computer communication process into three stages:
 2. **Cognitive processing:** The participant determines which action corresponds to that target.
 3. **Motor execution:** The participant physically performs the action.
 
-My goal was to reduce latency at each stage while preserving accuracy. Most of my initial ideas, including typing games, relied exclusively on visual stimuli. Since the project did not restrict the sensory modality, I explored combining visual and tactile feedback. Delivering a vibration directly to the finger associated with a target could potentially reduce the cognitive mapping required and help initiate the corresponding movement.
+My goal was to reduce latency at each stage while preserving accuracy.
+
+I noticed that most of my initial ideas, including different typing games, all relied on visual input as the stimulus. But then I thought about the constraints of the project: human beings have five commonly recognized senses, and nothing in the project required me to restrict myself to just one of them. So why limit myself to visual input? I figured there was an opportunity to explore other ways of presenting information to the user, as well as different ways for the user to communicate that information back to the computer.
+
+After running through a few ideas, I landed on combining haptic feedback with LEDs. I figured that delivering a vibration directly to the finger associated with the correct button could help reduce both the thinking step and the physical execution step. Rather than having to look at a target, figure out which finger corresponds to it, and then move that finger, the user could potentially feel which finger they needed to move.
 
 I selected a leverless fighting-game controller because its buttons are designed for rapid, repeated inputs. The C-AT also supports replaceable firmware and individually addressable RGB lighting, making it suitable for host-controlled visual feedback.
 
@@ -53,19 +57,23 @@ where `Sc` is the number of correct responses, `Si` is the number of incorrect r
 
 ### Partial Haptic Coverage
 
-The original eight-target design called for eight vibration modules. I ordered the controller, microcontroller, multiplexer, haptic modules, and associated cables during the one-week development period, which coincided with Christmas. By the time the hardware arrived and testing suggested that a larger target set was preferable, there was insufficient time to obtain additional modules.
+You might notice that the controller design with the haptics is… interesting. I wanted to explain a little about how it ended up this way.
 
-I therefore adopted a hybrid design: seven buttons provide both tactile and visual feedback, while the remaining ten provide visual feedback only. Although the multiplexer supports eight channels, the physical width of the connector housings prevented all eight modules from being connected simultaneously.
+When I first came up with the eight-target design, I didn't have any of the hardware you see in this project: the controller, the haptic modules, the QT Py, the multiplexer, or even the cables. I had to order everything from scratch, and since I only had a week to complete the project and that week fell over Christmas, shipping was a bit slow.
+
+By the time the parts arrived and I was able to test the different configurations, I realized that N = 17 performed better than my original N = 8 design. Unfortunately, I didn't have enough time to order additional hardware and redesign the assembly to provide haptic feedback on all 17 buttons. I went with a middle ground instead: seven buttons use both haptics and LEDs, while the remaining ten use LEDs only.
+
+If you're wondering why there are seven haptic modules instead of eight, the multiplexer does support eight channels, but the connector housings on the cables were a little too wide to fit all eight side by side on the board. I was only able to connect seven.
 
 ### Mechanical Integration
 
-The haptic modules and their wiring were retrofitted onto an existing controller. I used a small enclosure to organize and secure the electronics and reduce interference with gameplay. With more time, I would design a more integrated mounting and cable-management solution.
+Another thing you may have noticed is that the cable management for the haptics leaves a lot to be desired. I tried my best to organize and secure the wiring using the little enclosure, so that it is at least manageable and doesn't interfere with gameplay. Given the time constraints, I prioritized getting the hardware working reliably over making the assembly look polished. With more time, I would have liked to design a cleaner mounting and cable-management solution.
 
 <img src="media/assembled_controller.jpg" width="600" alt="Assembled controller and haptic electronics">
 
 ### Testing Limitations
 
-I would have preferred to test the prototypes with multiple participants, but holiday availability limited testing primarily to myself. Practice effects, testing order, and individual differences may have influenced the observed performance improvements. The reported results should therefore be interpreted as preliminary observations.
+I also would have liked to test my prototypes with other people to see which designs performed better. However, most of the people I know were away for the holidays, so I ended up doing most of the testing myself. I recognize that I may have developed some familiarity with the controller as I moved between iterations, and that practice could have carried over and skewed my results. My own preferences may also have influenced the results, so I would consider these preliminary observations rather than definitive evidence that one design is better for everyone.
 
 ## Alternative Designs Considered
 
@@ -75,7 +83,9 @@ The original eight-target prototype included three feedback mechanisms: vibratio
 
 [Watch the prototype demonstration](media/piano_tiles_prototype.mp4)
 
-I intended this design to accommodate different participant strengths. For example, Calvin's typing experience might make an on-screen interface useful, whereas Emma might prefer direct visual and tactile cues on the controller. These were design hypotheses rather than measured participant preferences.
+I thought this idea would be useful because it would allow for multiple play styles based on each user's strengths and weaknesses. The project description outlined the strengths of the individual panel members, which I thought presented an interesting opportunity: I could engineer the project not just around the human body in general, but also around the specific people who would actually be playing the game. Since the final score is based on the panel's average bitrate, accommodating different play styles could be beneficial.
+
+For example, Calvin, given his typing speed, might primarily rely on the vibrations and the on-screen UI. In the original piano-tile-style concept, seeing upcoming targets might help him prepare his movements sooner. Emma, on the other hand, might find more success looking directly at the LEDs and feeling the vibrations, since mapping an on-screen cue to a physical button could introduce additional cognitive overhead and potentially lead to more mistakes. I wanted to give each participant the flexibility to use whichever combination of cues worked best for them. These were hypotheses about how the panel might interact with the design, rather than preferences I had actually measured.
 
 However, during self-testing, I found that translating the on-screen cue into a physical button press introduced additional cognitive overhead. My bitrate decreased, and I naturally reverted to looking directly at the controller. I therefore removed the gameplay UI while retaining terminal-based scoring.
 
@@ -115,7 +125,7 @@ Counterbalancing the order of conditions would help reduce practice and fatigue 
 
 ### System Architecture
 
-![System Architecture](media/system_architecture.png)
+![System architecture](media/system_architecture.png)
 
 ### Controller Communication
 
