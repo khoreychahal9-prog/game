@@ -89,6 +89,8 @@ For example, Calvin, given his typing speed, might primarily rely on the vibrati
 
 However, during self-testing, I found that translating the on-screen cue into a physical button press introduced additional cognitive overhead. My bitrate decreased, and I naturally reverted to looking directly at the controller. I therefore removed the gameplay UI while retaining terminal-based scoring.
 
+The controller's LED's have different brightness levels, and another design I prototypes was to have the upcoming buttons light up but of a dimmer brightness to try to increase speed by allowing the user to see the upcoming buttons. However, in testing, I found this to be a bit distracting and led to slower responses and lower bit rates which is why I avoided this design.
+
 ### Randomized Typing Game
 
 I also considered a typing game with N = 26. Given Calvin's reported typing speed of approximately 200 WPM, this could potentially improve the panel's average bitrate.
